@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Brief - Multi Step</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .next {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .prev {
+            background: #ccc;
+        }
+
+        .progress {
+            height: 6px;
+            background: #eee;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #4f46e5;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <form id="form">
+
+            <!-- Step 1 -->
+            <div class="step active">
+                <h2>Basic Information</h2>
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="text" placeholder="Phone">
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step">
+                <h2>Project Details</h2>
+                <select>
+                    <option>Website</option>
+                    <option>Logo</option>
+                    <option>Branding</option>
+                </select>
+                <textarea placeholder="Project Goal"></textarea>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step">
+                <h2>Design Preferences</h2>
+                <input type="text" placeholder="Style (Modern, Minimal...)">
+                <input type="text" placeholder="Color Preferences">
+            </div>
+
+            <!-- Step 4 -->
+            <div class="step">
+                <h2>Upload Files</h2>
+                <input type="file">
+            </div>
+
+            <!-- Step 5 -->
+            <div class="step">
+                <h2>Final Step</h2>
+                <textarea placeholder="Additional Notes"></textarea>
+            </div>
+
+            <div class="buttons">
+                <button type="button" class="prev" onclick="prevStep()">Back</button>
+                <button type="button" class="next" onclick="nextStep()">Next</button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <script>
+        let currentStep = 0;
+        const steps = document.querySelectorAll(".step");
+        const progress = document.getElementById("progressBar");
+
+        function showStep(index) {
+            steps.forEach((step, i) => {
+                step.classList.remove("active");
+                if (i === index) step.classList.add("active");
+            });
+
+            progress.style.width = ((index + 1) / steps.length) * 100 + "%";
+        }
+
+        function nextStep() {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+
+        showStep(currentStep);
+    </script>
+
+</body>
+
+</html>
